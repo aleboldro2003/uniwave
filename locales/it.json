@@ -1,0 +1,38 @@
+{
+  "welcome": "Benvenuto su UniWave",
+  "tabs": {
+    "home": "Home",
+    "exams": "Libretto",
+    "stats": "Carriera",
+    "settings": "Impostazioni"
+  },
+  "home": {
+    "today": "Oggi",
+    "lessons": "Lezioni",
+    "tasks": "Compiti",
+    "noLessons": "Nessuna lezione oggi",
+    "noTasks": "Nessun compito da fare"
+  },
+  "exams": {
+    "title": "I miei Esami",
+    "passed": "Superati",
+    "todo": "Da Dare",
+    "grade": "Voto",
+    "credits": "CFU"
+  },
+  "stats": {
+    "title": "Statistiche",
+    "average": "Media",
+    "weighted": "Ponderata",
+    "arithmetic": "Aritmetica",
+    "totalCredits": "Crediti Totali",
+    "projection": "Proiezione Laurea"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "theme": "Tema",
+    "profile": "Profilo"
+  }
+}
+

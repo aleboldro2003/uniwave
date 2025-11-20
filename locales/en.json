@@ -1,0 +1,38 @@
+{
+  "welcome": "Welcome to UniWave",
+  "tabs": {
+    "home": "Home",
+    "exams": "Record",
+    "stats": "Career",
+    "settings": "Settings"
+  },
+  "home": {
+    "today": "Today",
+    "lessons": "Lessons",
+    "tasks": "Tasks",
+    "noLessons": "No lessons today",
+    "noTasks": "No tasks to do"
+  },
+  "exams": {
+    "title": "My Exams",
+    "passed": "Passed",
+    "todo": "To Do",
+    "grade": "Grade",
+    "credits": "CFU"
+  },
+  "stats": {
+    "title": "Statistics",
+    "average": "Average",
+    "weighted": "Weighted",
+    "arithmetic": "Arithmetic",
+    "totalCredits": "Total Credits",
+    "projection": "Graduation Projection"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "profile": "Profile"
+  }
+}
+
