@@ -6,7 +6,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useRouter } from 'expo-router';
 
 export default function OnboardingScreen() {
-  const { updateProfile } = useProfileStore();
+  const { updateProfile, fetchProfile } = useProfileStore();
   const [fullName, setFullName] = useState('');
   const [university, setUniversity] = useState('');
   const colorScheme = useColorScheme();
@@ -15,7 +15,9 @@ export default function OnboardingScreen() {
 
   const handleComplete = async () => {
     if (fullName && university) {
-        await updateProfile({ full_name: fullName, university });
+        await updateProfile({ full_name: fullName, university }, false);
+        // Ricarica il profilo dal database per sincronizzare
+        await fetchProfile();
         // Navigation will be handled by _layout redirect or we force it
         router.replace('/(tabs)');
     }

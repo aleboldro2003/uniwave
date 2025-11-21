@@ -39,7 +39,7 @@ export default function RootLayout() {
       if (session && !profile) {
           fetchProfile();
       }
-  }, [session]);
+  }, [session, profile]);
 
   // Protect routes
   useEffect(() => {
@@ -52,6 +52,12 @@ export default function RootLayout() {
       // Redirect to login if not authenticated
       router.replace('/auth');
     } else if (session) {
+        // Assicuriamoci che il profilo sia caricato
+        if (!profile) {
+            fetchProfile();
+            return;
+        }
+        
         if (!inAuthGroup && !isProfileComplete() && !inOnboarding) {
             // Redirect to onboarding if profile incomplete
             router.replace('/onboarding');

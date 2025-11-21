@@ -17,7 +17,7 @@ interface ProfileState {
   profile: Profile | null;
   isLoading: boolean;
   fetchProfile: () => Promise<void>;
-  updateProfile: (updates: Partial<Profile>) => Promise<void>;
+  updateProfile: (updates: Partial<Profile>, showAlert?: boolean) => Promise<void>;
   isProfileComplete: () => boolean;
 }
 
@@ -48,11 +48,14 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
     set({ isLoading: false });
   },
 
-  updateProfile: async (updates) => {
+  updateProfile: async (updates, showAlert = true) => {
     set({ isLoading: true });
     const { data: { user } } = await supabase.auth.getUser();
     
-    if (!user) return;
+    if (!user) {
+      set({ isLoading: false });
+      return;
+    }
 
     const { error } = await supabase
       .from('profiles')
@@ -60,15 +63,26 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
       .eq('id', user.id);
 
     if (error) {
-      Alert.alert('Errore', 'Impossibile aggiornare il profilo');
+      if (showAlert) {
+        Alert.alert('Errore', 'Impossibile aggiornare il profilo');
+      }
       console.error(error);
+      set({ isLoading: false });
     } else {
       // Refresh local state
       const { profile } = get();
-      set({ profile: { ...profile, ...updates } as Profile });
-      Alert.alert('Successo', 'Profilo aggiornato!');
+      if (profile) {
+        set({ profile: { ...profile, ...updates } as Profile });
+      } else {
+        // Se il profilo non esiste ancora, potrebbe essere la prima volta
+        // Ricarica il profilo dal database
+        await get().fetchProfile();
+      }
+      if (showAlert) {
+        Alert.alert('Successo', 'Profilo aggiornato!');
+      }
+      set({ isLoading: false });
     }
-    set({ isLoading: false });
   },
 
   isProfileComplete: () => {

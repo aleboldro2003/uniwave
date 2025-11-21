@@ -4,7 +4,6 @@ import { supabase } from '@/lib/supabase';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import * as Linking from 'expo-linking';
 
 AppState.addEventListener('change', (state) => {
   if (state === 'active') {
@@ -43,6 +42,21 @@ export default function AuthScreen() {
     
     setLoading(false);
   }
+
+  // Social Login functions - Commented out until providers are configured in Supabase
+  // async function signInWithProvider(provider: 'google' | 'apple') {
+  //     try {
+  //         const redirectUrl = Linking.createURL('/auth/callback');
+  //         const { data, error } = await supabase.auth.signInWithOAuth({
+  //             provider: provider,
+  //             options: { redirectTo: redirectUrl }
+  //         });
+  //         if (error) throw error;
+  //         if (data?.url) Linking.openURL(data.url);
+  //     } catch (error: any) {
+  //         Alert.alert("Errore Social Login", error.message);
+  //     }
+  // }
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
@@ -84,6 +98,28 @@ export default function AuthScreen() {
                     {loading ? 'Caricamento...' : (isSignUp ? 'Registrati' : 'Accedi')}
                 </Text>
             </TouchableOpacity>
+
+            {/* Social Login buttons - Hidden until providers are configured in Supabase Dashboard */}
+            {/* <View style={styles.dividerContainer}>
+                <View style={[styles.divider, { backgroundColor: theme.icon + '20' }]} />
+                <Text style={{ color: theme.icon, marginHorizontal: 10 }}>OPPURE</Text>
+                <View style={[styles.divider, { backgroundColor: theme.icon + '20' }]} />
+            </View>
+
+            <View style={styles.socialContainer}>
+                 <TouchableOpacity 
+                    style={[styles.socialButton, { backgroundColor: theme.cardBackground, borderColor: theme.icon + '20' }]}
+                    onPress={() => signInWithProvider('google')}
+                >
+                    <Text style={{ color: theme.text, fontWeight: '600' }}>Google</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                    style={[styles.socialButton, { backgroundColor: theme.cardBackground, borderColor: theme.icon + '20' }]}
+                    onPress={() => signInWithProvider('apple')}
+                >
+                    <Text style={{ color: theme.text, fontWeight: '600' }}>Apple</Text>
+                </TouchableOpacity>
+            </View> */}
 
             <View style={styles.switchContainer}>
                 <Text style={{ color: theme.text }}>

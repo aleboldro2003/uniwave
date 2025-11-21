@@ -1,16 +1,43 @@
-import React from 'react';
+import React, { useMemo, useCallback } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { useCareerStore } from '@/store/careerStore';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useTranslation } from 'react-i18next';
+import { useFocusEffect } from 'expo-router';
 
 export default function StatsScreen() {
-  const { getStats } = useCareerStore();
-  const stats = getStats();
+  const { exams, fetchExams } = useCareerStore();
   const colorScheme = useColorScheme();
   const theme = Colors[colorScheme ?? 'light'];
   const { t } = useTranslation();
+
+  // Ricarica gli esami quando la pagina viene visualizzata per assicurarsi che le stats siano aggiornate
+  useFocusEffect(
+    useCallback(() => {
+      fetchExams();
+    }, [fetchExams])
+  );
+
+  // Calcola le statistiche direttamente da exams in modo reattivo
+  const stats = useMemo(() => {
+    const passedExams = exams.filter((e) => e.passed && e.grade !== undefined);
+    
+    if (passedExams.length === 0) {
+      return { average: 0, weightedAverage: 0, totalCredits: 0, passedExamsCount: 0 };
+    }
+
+    const totalCredits = passedExams.reduce((acc, e) => acc + e.credits, 0);
+    const sumGrades = passedExams.reduce((acc, e) => acc + (e.grade || 0), 0);
+    const sumWeighted = passedExams.reduce((acc, e) => acc + (e.grade || 0) * e.credits, 0);
+
+    return {
+      average: parseFloat((sumGrades / passedExams.length).toFixed(2)),
+      weightedAverage: parseFloat((sumWeighted / totalCredits).toFixed(2)),
+      totalCredits,
+      passedExamsCount: passedExams.length,
+    };
+  }, [exams]);
 
   const StatBox = ({ title, value, suffix = '' }: { title: string; value: string | number; suffix?: string }) => (
     <View style={[styles.statBox, { backgroundColor: theme.cardBackground }]}>
